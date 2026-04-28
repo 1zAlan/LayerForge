@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Egyedi rendelés | LayerForge</title>
+        <meta name="description" content="Add meg az elképzelésedet, töltsd fel az STL fájlt, és kérj személyre szabott árajánlatot 3D nyomtatáshoz.">
+        <link rel="stylesheet" href="style.css" type="text/css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand" href="index.html">Layer<br>Forge</a>
+
+                <button id="menuToggle" class="hamburger" aria-label="Menü megnyitása" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav id="siteNav" class="site-nav" aria-label="Fő navigáció">
+                    <ul>
+                        <li><a href="index.html">Főoldal</a></li>
+                        <li class="dropdown">
+                            <a href="basics.html">3D nyomtatás alapjai</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Alapok</h3>
+                                    <ul>
+                                        <li><a href="basics.html#what-is-3d">Mi a 3D nyomtatás?</a></li>
+                                        <li><a href="basics.html#how-it-works">Hogyan működik?</a></li>
+                                        <li><a href="basics.html#technologies">Technológiák</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="printers.html">3D nyomtatók</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Printerek</h3>
+                                    <ul>
+                                        <li><a href="printers.html#beginner-printers">Ajánlott modellek</a></li>
+                                        <li><a href="printers.html#types">Típusok</a></li>
+                                        <li><a href="printers.html#settings">Beállítások</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="materials.html">Anyagok</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Anyagok</h3>
+                                    <ul>
+                                        <li><a href="materials.html#pla">PLA</a></li>
+                                        <li><a href="materials.html#petg">PETG</a></li>
+                                        <li><a href="materials.html#abs">ABS</a></li>
+                                        <li><a href="materials.html#tpu">TPU</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="guides.html">Útmutatók / Blog</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Útmutatók</h3>
+                                    <ul>
+                                        <li><a href="guides.html#tips">Hogyan működik a 3D nyomtatás?</a></li>
+                                        <li><a href="guides.html#fix-errors">Gyakori nyomtatási hibák</a></li>
+                                        <li><a href="guides.html#setup-guides">PLA vs PETG</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="gallery.html">Galéria</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Galéria</h3>
+                                    <ul>
+                                        <li><a href="gallery.html#printed-items">Saját nyomtatott tárgyak</a></li>
+                                        <li><a href="gallery.html#projects">Projektek</a></li>
+                                        <li><a href="gallery.html#references">Referenciák</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="custom-order.html">Egyedi rendelés</a></li>
+                    </ul>
+
+                    <div class="menu-footer">
+                        <a href="contact.html" class="btn">Kapcsolat</a>
+                        <a href="webshop.html" class="btn btn-secondary">Webshop</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section id="custom-order" class="section-block">
+                <div class="container custom-layout">
+                    <div>
+                        <div class="section-heading left-align">
+                            <p class="section-kicker">Egyedi 3D nyomtatás rendelése</p>
+                            <h2>Ajánlatkérés feltöltéssel és személyre szabható opciókkal</h2>
+                        </div>
+                        <p class="custom-text">
+                            Töltsd fel az STL fájlt, add meg a kívánt méretet és anyagot, majd kérj gyors árajánlatot.
+                            Minél több információt adsz meg, annál pontosabb ajánlatot tudunk adni.
+                        </p>
+
+                        <div class="feature-list">
+                            <div class="feature-item">STL fájl feltöltés</div>
+                            <div class="feature-item">Méret megadása</div>
+                            <div class="feature-item">Anyag választás</div>
+                            <div class="feature-item">Szín kiválasztása</div>
+                            <div class="feature-item">Gyors árajánlatkérés</div>
+                        </div>
+                    </div>
+
+                    <form id="quoteForm" class="quote-form" novalidate>
+                        <label for="customerName">Név</label>
+                        <input id="customerName" name="customerName" type="text" required>
+
+                        <label for="customerEmail">Email</label>
+                        <input id="customerEmail" name="customerEmail" type="email" required>
+
+                        <label for="modelFile">STL fájl</label>
+                        <input id="modelFile" name="modelFile" type="file" accept=".stl,.obj">
+
+                        <label for="size">Méret</label>
+                        <input id="size" name="size" type="text" placeholder="pl. 12 cm magas" required>
+
+                        <label for="material">Anyag</label>
+                        <select id="material" name="material" required>
+                            <option value="">Válassz anyagot</option>
+                            <option value="PLA">PLA</option>
+                            <option value="PETG">PETG</option>
+                            <option value="ABS">ABS</option>
+                            <option value="TPU">TPU</option>
+                        </select>
+
+                        <label for="color">Szín</label>
+                        <select id="color" name="color" required>
+                            <option value="">Válassz színt</option>
+                            <option value="Fekete">Fekete</option>
+                            <option value="Fehér">Fehér</option>
+                            <option value="Szürke">Szürke</option>
+                            <option value="Piros">Piros</option>
+                            <option value="Kék">Kék</option>
+                        </select>
+
+                        <label for="projectDetails">Projekt leírása</label>
+                        <textarea id="projectDetails" name="projectDetails" rows="4" placeholder="Írd le röviden, mire van szükséged" required></textarea>
+
+                        <button type="submit" class="btn">Árajánlat kérése</button>
+                        <p id="quoteMsg" class="form-msg" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer id="footer" class="site-footer">
+            <div class="container footer-grid">
+                <div>
+                    <h3>LayerForge</h3>
+                    <p>3D nyomtatás alapok, útmutatók, webshop és egyedi gyártás modern technológiai stílusban.</p>
+                </div>
+                <div>
+                    <h4>Gyorslinkek</h4>
+                    <ul>
+                        <li><a href="guides.html">Blog</a></li>
+                        <li><a href="gallery.html">Galéria</a></li>
+                        <li><a href="webshop.html">Webshop</a></li>
+                        <li><a href="custom-order.html">Ajánlatkérés</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Jövőbeli bővítések</h4>
+                    <ul>
+                        <li>STL fájl letöltések</li>
+                        <li>3D model marketplace</li>
+                        <li>Nyomtatási szolgáltatás</li>
+                        <li>Oktató videók</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <small>© 2026 LayerForge — 3D nyomtatás, edukáció és egyedi rendelések.</small>
+            </div>
+        </footer>
+
+        <script src="index.js"></script>
+    </body>
+</html>
