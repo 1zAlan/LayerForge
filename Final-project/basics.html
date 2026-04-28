@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>3D nyomtatás alapjai | LayerForge</title>
+        <meta name="description" content="Ismerkedj meg a 3D nyomtatás alapjaival: mi a 3D nyomtatás, hogyan működik és milyen technológiai lehetőségek vannak.">
+        <link rel="stylesheet" href="style.css" type="text/css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand" href="index.html">Layer<br>Forge</a>
+
+                <button id="menuToggle" class="hamburger" aria-label="Menü megnyitása" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav id="siteNav" class="site-nav" aria-label="Fő navigáció">
+                    <ul>
+                        <li><a href="index.html">Főoldal</a></li>
+                        <li class="dropdown">
+                            <a href="basics.html">3D nyomtatás alapjai</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Alapok</h3>
+                                    <ul>
+                                        <li><a href="basics.html#what-is-3d">Mi a 3D nyomtatás?</a></li>
+                                        <li><a href="basics.html#how-it-works">Hogyan működik?</a></li>
+                                        <li><a href="basics.html#technologies">Technológiák</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="printers.html">3D nyomtatók</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Printerek</h3>
+                                    <ul>
+                                        <li><a href="printers.html#beginner-printers">Ajánlott modellek</a></li>
+                                        <li><a href="printers.html#types">Típusok</a></li>
+                                        <li><a href="printers.html#settings">Beállítások</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="materials.html">Anyagok</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Anyagok</h3>
+                                    <ul>
+                                        <li><a href="materials.html#pla">PLA</a></li>
+                                        <li><a href="materials.html#petg">PETG</a></li>
+                                        <li><a href="materials.html#abs">ABS</a></li>
+                                        <li><a href="materials.html#tpu">TPU</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="guides.html">Útmutatók / Blog</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Útmutatók</h3>
+                                    <ul>
+                                        <li><a href="guides.html#tips">Hogyan működik a 3D nyomtatás?</a></li>
+                                        <li><a href="guides.html#fix-errors">Gyakori nyomtatási hibák</a></li>
+                                        <li><a href="guides.html#setup-guides">PLA vs PETG</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <a href="gallery.html">Galéria</a>
+                            <div class="mega-menu">
+                                <div class="submenu">
+                                    <h3>Galéria</h3>
+                                    <ul>
+                                        <li><a href="gallery.html#printed-items">Saját nyomtatott tárgyak</a></li>
+                                        <li><a href="gallery.html#projects">Projektek</a></li>
+                                        <li><a href="gallery.html#references">Referenciák</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="custom-order.html">Egyedi rendelés</a></li>
+                    </ul>
+
+                    <div class="menu-footer">
+                        <a href="contact.html" class="btn">Kapcsolat</a>
+                        <a href="webshop.html" class="btn btn-secondary">Webshop</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+       <!-- <main id ="basics">
+            <section class="section-block">
+                <div class="container">
+                    <div class="section-heading">
+                        <p class="section-kicker">3D nyomtatás alapjai</p>
+                        <h2>Mit kell tudni, mielőtt belevágsz?</h2>
+                    </div>
+
+                    <div class="grid three-col">
+                        <article id="what-is-3d" class="card">
+                            <small>ALAP</small>
+                            <h3>Mi a 3D nyomtatás?</h3>
+                            <p>Olyan gyártási eljárás, ahol a tárgy rétegenként épül fel digitális modell alapján. Alapvetően két varázslat történik: a digitális terv elkészítése és a rétegek pontos lerakása.</p>
+                        </article>
+                        <article id="how-it-works" class="card">
+                            <small>FOLYAMAT</small>
+                            <h3>Hogyan működik?</h3>
+                            <p>Első lépés a 3D modell készítése vagy letöltése, majd a szeletelő szoftver rétegekre bontja azt, végül a nyomtató a rétegeket lerakva létrehozza a fizikai tárgyat.</p>
+                        </article>
+                        <article id="technologies" class="card">
+                            <small>TECH</small>
+                            <h3>Milyen technológiák vannak?</h3>
+                            <p>Legelterjedtebb az FDM (rétegezett műanyag), de létezik SLA (gyantás) és SLS (poros) nyomtatás is, melyek különböző pontosságot és anyagokat kínálnak.</p>
+                        </article>
+                        <article id="more-info" class="card">
+                            <small>Bövebben</small>
+                            <p>Sok szempontból a 3D nyomtatók nagyon hasonlítanak azokhoz a hagyományos nyomtatókhoz, amelyeket már valószínűleg te is használtál otthon, az iskolában vagy a munkahelyeden.
+                                Ennél a típusú nyomtatásnál sima papírt teszel a gépbe, megnyomod a nyomtatás gombot, a nyomtató pedig egy tintaréteget visz fel minden egyes lapra. Ez hozza létre a kétdimenziós képet.</p>
+                            <p>Most pedig képzeld el, mi történne, ha egyetlen réteg tinta helyett ugyanaz a nyomtató több száz vagy akár több ezer réteget használna egy olyan alakzat létrehozásához, amelynek nemcsak szélessége és hossza, hanem magassága is van.
+                                Sajnos azonban a tinta nem túl tartós. Ahhoz, hogy megtartsa a formáját, egy ilyen sokrétegű alakzatnak valami sokkal erősebb anyagból kellene készülnie, nem igaz?</p>
+                            <p>A 3D nyomtatás úgy oldja meg ezt a problémát, hogy a tintát megolvadt műanyagra cseréli. Rétegről rétegre adagolja a műanyagot, majd hagyja kihűlni, amíg a végső tárgy el nem készül.
+                                Ennek a nyomtatási módnak a szakmai kifejezése az additív gyártás. „Additív” (hozzáadó), mert a 3D nyomtatás rétegenként adja hozzá a műanyagot. „Gyártás” pedig azért, mert – nos – technikailag egy tárgyat gyártasz le, azaz készítesz el. Amiben viszont a 3D nyomtatás igazán kiemelkedik, az a gyorsasága, a költséghatékonysága és a hozzáférhetősége a hagyományos gyártási módszerekkel szemben.</p>
+                        </article>
+                        <img src="basics-picture.jpg" alt="Alapok kepei" class="basics-image">
+                    </div>
+
+                    <p class="custom-text">Ez az oldal arra készült, hogy gyorsan megtaláld azokat a kulcsfogalmakat, amelyekre szükséged van az induláshoz. Ha szeretnéd, visszatérhetsz a <a href="index.html">főoldalra</a>, vagy böngészd a többi témát a menüből.</p>
+                </div>
+            </section>
+        </main> -->
+        <main id="basics">
+            <section  class="basics-hero">
+                    <div class="container">
+                        <div class="basics-hero-grid">
+                            <div>
+                                <p class="section-kicker">3D nyomtatás alapjai</p>
+                                <h1>Mit kell tudni, <em>mielőtt belevágsz?</em></h1>
+                                <p class="basics-hero-desc">Ismerd meg a rétegről rétegre épülő gyártás logikáját – az alapfogalmaktól a technológiai lehetőségekig, közérthetően.</p>
+                                <div class="hero-actions">
+                                    <a href="#what-is-3d" class="btn">Elkezdem olvasni →</a>
+                                    <a href="#technologies" class="btn-ghost">Technológiák összehasonlítása</a>
+                                </div>
+                            </div>
+                            <div class="hero-img-box">
+                                <!-- Cseréld le: basics-hero.jpg — a nyomtatód működés közben -->
+                                <img src="basics-hero.jpg" alt="3D nyomtató működés közben" onerror="this.style.display='none'">
+                                <div class="img-placeholder">
+                                    <svg width="100%" height="100%" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                                        <defs>
+                                            <radialGradient id="hg1" cx="50%" cy="55%" r="55%">
+                                                <stop offset="0%" stop-color="#1e3a5c" stop-opacity="0.9"/>
+                                                <stop offset="100%" stop-color="#0c1a2b" stop-opacity="1"/>
+                                            </radialGradient>
+                                            <radialGradient id="ngl" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#5eead4" stop-opacity="0.6"/>
+                                                <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <rect width="480" height="360" fill="url(#hg1)"/>
+                                        <!-- Frame -->
+                                        <rect x="100" y="40" width="280" height="255" rx="8" fill="none" stroke="#3d6aaa" stroke-width="1.5" opacity="0.6"/>
+                                        <!-- X rail -->
+                                        <rect x="110" y="130" width="260" height="5" rx="2" fill="#2a4070" opacity="0.9"/>
+                                        <!-- Print head -->
+                                        <rect x="205" y="120" width="70" height="32" rx="5" fill="#1a2e50" stroke="#5eead4" stroke-width="1" opacity="0.9"/>
+                                        <!-- Nozzle -->
+                                        <polygon points="224,152 256,152 240,172" fill="#5eead4" opacity="0.85"/>
+                                        <!-- Glow -->
+                                        <circle cx="240" cy="176" r="22" fill="url(#ngl)"/>
+                                        <!-- Filament path -->
+                                        <path d="M240 172 Q242 192 240 215 Q238 228 240 248" stroke="#5eead4" stroke-width="2" fill="none" opacity="0.7" stroke-dasharray="4,3"/>
+                                        <!-- Printed layers -->
+                                        <rect x="202" y="240" width="76" height="7" rx="2" fill="#60a5fa" opacity="0.7"/>
+                                        <rect x="206" y="233" width="68" height="7" rx="2" fill="#4a90e0" opacity="0.75"/>
+                                        <rect x="210" y="226" width="60" height="7" rx="2" fill="#3a7acc" opacity="0.8"/>
+                                        <rect x="214" y="219" width="52" height="7" rx="2" fill="#2a64b8" opacity="0.85"/>
+                                        <rect x="218" y="212" width="44" height="7" rx="2" fill="#1a4ea4" opacity="0.9"/>
+                                        <!-- Build plate -->
+                                        <rect x="115" y="295" width="250" height="8" rx="3" fill="#1e3a6a" opacity="0.8"/>
+                                        <!-- Spool -->
+                                        <circle cx="380" cy="160" r="42" fill="none" stroke="#2a4a80" stroke-width="10" opacity="0.6"/>
+                                        <circle cx="380" cy="160" r="14" fill="#1a2e50" opacity="0.8"/>
+                                        <!-- Corner accents -->
+                                        <rect x="100" y="40" width="18" height="18" rx="3" fill="#2a4a80" opacity="0.7"/>
+                                        <rect x="362" y="40" width="18" height="18" rx="3" fill="#2a4a80" opacity="0.7"/>
+                                        <rect x="100" y="277" width="18" height="18" rx="3" fill="#2a4a80" opacity="0.7"/>
+                                        <rect x="362" y="277" width="18" height="18" rx="3" fill="#2a4a80" opacity="0.7"/>
+                                        <!-- Grid on plate -->
+                                        <line x1="140" y1="295" x2="140" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                        <line x1="170" y1="295" x2="170" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                        <line x1="200" y1="295" x2="200" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                        <line x1="230" y1="295" x2="230" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                        <line x1="260" y1="295" x2="260" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                        <line x1="290" y1="295" x2="290" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                        <line x1="320" y1="295" x2="320" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                        <line x1="350" y1="295" x2="350" y2="303" stroke="#5eead4" stroke-width="0.5" opacity="0.3"/>
+                                    </svg>
+                                    <span class="img-placeholder-label">📷 Cseréld le: basics-hero.jpg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══ STATISZTIKÁK ══════════════════════════════════════════ -->
+                <section class="stats-section">
+                    <div class="container">
+                        <p class="section-kicker">Miért érdemes megismerni?</p>
+                        <div class="section-heading">
+                            <h2>A 3D nyomtatás ma már mindenki számára elérhető</h2>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-num">150+</span>
+                                <p class="stat-desc">különböző nyomtatható anyag érhető el a piacon</p>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-num">0,05 mm</span>
+                                <p class="stat-desc">pontossággal nyomtat egy modern SLA nyomtató</p>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-num">$200</span>
+                                <p class="stat-desc">körülről indulnak a belépő szintű FDM nyomtatók</p>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-num">24h</span>
+                                <p class="stat-desc">alatt kész egy összetett, egyedi alkatrész</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══ SPLIT SZEKCIÓK: Alapok ══════════════════════════════ -->
+                <section class="split-section alt-bg" id="what-is-3d">
+                    <div class="container">
+                        <p class="section-kicker">Alapfogalmak</p>
+                        <div class="section-heading">
+                            <h2>Hogyan működik a 3D nyomtatás?</h2>
+                        </div>
+
+                        <!-- Sor 1: szöveg bal, kép jobb -->
+                        <div class="split-row">
+                            <div>
+                                <p class="split-label">01 — Mi ez?</p>
+                                <h3 class="split-title">Rétegről rétegre: az additív gyártás</h3>
+                                <p class="split-body">A 3D nyomtatás (más nevén additív gyártás) lényege egyszerű: egy digitális modell alapján, rétegenként épül fel a fizikai tárgy. Gondolj rá úgy, mint egy különleges nyomtatóra, amely nem csak kétdimenziós képet hoz létre, hanem magasságot is ad az alakzatnak.</p>
+                                <p class="split-body">Ellentétben a hagyományos, kivonó gyártással (ahol anyagot távolítasz el egy tömbből), itt csak annyi anyagot használsz, amennyi valóban szükséges – kevesebb hulladékkal, gyorsabb prototípus-készítéssel.</p>
+                                <p class="split-body">Sok szempontból a 3D nyomtatók nagyon hasonlítanak azokhoz a hagyományos nyomtatókhoz, amelyeket már valószínűleg te is használtál. A tinta helyett azonban megolvadt műanyagot használnak, réteget rétegre rakva a kész tárgyig.</p>
+                                <span class="split-tip">→ Kulcsszó: additív gyártás</span>
+                            </div>
+                            <div class="split-img-box">
+                                <!-- Cseréld le: layers-closeup.jpg — rétegek közelről -->
+                                <img src="layers-closeup.jpg" alt="3D nyomtatott rétegek közelről" onerror="this.style.display='none'">
+                                <div class="img-placeholder">
+                                    <svg width="100%" height="100%" viewBox="0 0 420 315" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                                        <defs>
+                                            <radialGradient id="pg1" cx="50%" cy="40%" r="60%">
+                                                <stop offset="0%" stop-color="#2a1535" stop-opacity="1"/>
+                                                <stop offset="100%" stop-color="#150a20" stop-opacity="1"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <rect width="420" height="315" fill="url(#pg1)"/>
+                                        <!-- Layer stack -->
+                                        <rect x="155" y="50" width="110" height="12" rx="3" fill="#9b59b6" opacity="0.95"/>
+                                        <rect x="148" y="64" width="124" height="12" rx="3" fill="#8e44ad" opacity="0.9"/>
+                                        <rect x="138" y="78" width="144" height="12" rx="3" fill="#7d3c98" opacity="0.9"/>
+                                        <rect x="128" y="92" width="164" height="12" rx="3" fill="#6c3483" opacity="0.9"/>
+                                        <rect x="120" y="106" width="180" height="12" rx="3" fill="#5b2c6f" opacity="0.9"/>
+                                        <rect x="118" y="120" width="184" height="12" rx="3" fill="#4a235a" opacity="0.9"/>
+                                        <rect x="118" y="134" width="184" height="12" rx="3" fill="#3d1e4d" opacity="0.9"/>
+                                        <rect x="120" y="148" width="180" height="12" rx="3" fill="#311640" opacity="0.9"/>
+                                        <rect x="128" y="162" width="164" height="12" rx="3" fill="#270e33" opacity="0.9"/>
+                                        <rect x="138" y="176" width="144" height="12" rx="3" fill="#1e0828" opacity="0.9"/>
+                                        <!-- Base -->
+                                        <rect x="90" y="192" width="240" height="10" rx="4" fill="#9b59b6" opacity="0.3"/>
+                                        <!-- Nozzle -->
+                                        <polygon points="192,40 228,40 210,52" fill="#5eead4" opacity="0.9"/>
+                                        <rect x="184" y="26" width="52" height="16" rx="4" fill="#1a2e50" stroke="#5eead4" stroke-width="0.8" opacity="0.9"/>
+                                        <circle cx="210" cy="50" r="10" fill="#5eead4" opacity="0.25"/>
+                                        <!-- Side ruler -->
+                                        <line x1="316" y1="50" x2="316" y2="192" stroke="#9b59b6" stroke-width="0.5" opacity="0.5" stroke-dasharray="3,3"/>
+                                        <text x="326" y="54" font-family="monospace" font-size="9" fill="#9b59b6" opacity="0.7">12. réteg</text>
+                                        <text x="326" y="196" font-family="monospace" font-size="9" fill="#9b59b6" opacity="0.7">1. réteg</text>
+                                        <text x="210" y="260" text-anchor="middle" font-family="monospace" font-size="10" fill="rgba(155,89,182,0.5)" font-weight="700" letter-spacing="0.1em">RÉTEGENKÉNTI FELÉPÍTÉS</text>
+                                    </svg>
+                                    <span class="img-placeholder-label">📷 Cseréld le: layers-closeup.jpg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sor 2: kép bal, szöveg jobb -->
+                        <div class="split-row reverse" id="how-it-works">
+                            <div>
+                                <p class="split-label">02 — A folyamat</p>
+                                <h3 class="split-title">3 lépés a digitálistól a kézzel foghatóig</h3>
+                                <p class="split-body">Az egész folyamat három fő lépésre bontható. Először elkészítesz (vagy letöltesz) egy digitális 3D modellt STL vagy OBJ formátumban. Ezt követően egy szeletelő szoftver (slicer) rétegekre bontja, és G-kódot generál belőle – ez a nyomtató „utasítókönyve".</p>
+                                <p class="split-body">Végül a nyomtató elvégzi a munkát: rétegről rétegre rakja le az anyagot, amíg a kész tárgy el nem készül. A legnépszerűbb ingyenes szeletelő szoftverek: <strong>Bambu Studio</strong>, <strong>Cura</strong>, és <strong>PrusaSlicer</strong>.</p>
+                                <span class="split-tip">→ Ingyenes modellek: printables.com</span>
+                            </div>
+                            <div class="split-img-box">
+                                <!-- Cseréld le: slicer-screenshot.jpg — szeletelő szoftver képernyőfotó -->
+                                <img src="slicer-screenshot.jpg" alt="Slicer szoftver képernyőfotó" onerror="this.style.display='none'">
+                                <div class="img-placeholder">
+                                    <svg width="100%" height="100%" viewBox="0 0 420 315" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                                        <defs>
+                                            <radialGradient id="gg1" cx="50%" cy="50%" r="55%">
+                                                <stop offset="0%" stop-color="#0e2a1a" stop-opacity="1"/>
+                                                <stop offset="100%" stop-color="#061410" stop-opacity="1"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <rect width="420" height="315" fill="url(#gg1)"/>
+                                        <!-- Wireframe 3D object -->
+                                        <polygon points="150,100 240,65 330,100 330,200 240,235 150,200" fill="none" stroke="#5eead4" stroke-width="1.2" opacity="0.7"/>
+                                        <!-- Depth edge -->
+                                        <line x1="150" y1="100" x2="150" y2="200" stroke="#5eead4" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+                                        <!-- Inner grid -->
+                                        <line x1="195" y1="82" x2="195" y2="218" stroke="#5eead4" stroke-width="0.5" opacity="0.25"/>
+                                        <line x1="240" y1="65" x2="240" y2="235" stroke="#5eead4" stroke-width="0.5" opacity="0.25"/>
+                                        <line x1="285" y1="82" x2="285" y2="218" stroke="#5eead4" stroke-width="0.5" opacity="0.25"/>
+                                        <line x1="152" y1="120" x2="328" y2="120" stroke="#5eead4" stroke-width="0.5" opacity="0.25"/>
+                                        <line x1="152" y1="148" x2="328" y2="148" stroke="#5eead4" stroke-width="0.5" opacity="0.25"/>
+                                        <line x1="152" y1="178" x2="328" y2="178" stroke="#5eead4" stroke-width="0.5" opacity="0.25"/>
+                                        <!-- Top face fill -->
+                                        <polygon points="150,100 240,65 330,100 240,135" fill="#0e3a28" opacity="0.5"/>
+                                        <!-- Vertices -->
+                                        <circle cx="150" cy="100" r="4" fill="#60a5fa" opacity="0.9"/>
+                                        <circle cx="240" cy="65" r="4" fill="#60a5fa" opacity="0.9"/>
+                                        <circle cx="330" cy="100" r="4" fill="#60a5fa" opacity="0.9"/>
+                                        <circle cx="330" cy="200" r="4" fill="#60a5fa" opacity="0.9"/>
+                                        <circle cx="240" cy="235" r="4" fill="#60a5fa" opacity="0.9"/>
+                                        <circle cx="150" cy="200" r="4" fill="#60a5fa" opacity="0.9"/>
+                                        <!-- Layer slicing lines -->
+                                        <line x1="110" y1="148" x2="150" y2="148" stroke="#5eead4" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,2"/>
+                                        <line x1="110" y1="178" x2="150" y2="178" stroke="#5eead4" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,2"/>
+                                        <line x1="110" y1="120" x2="150" y2="120" stroke="#5eead4" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,2"/>
+                                        <text x="100" y="122" text-anchor="end" font-family="monospace" font-size="8" fill="#5eead4" opacity="0.6">3. réteg</text>
+                                        <text x="100" y="150" text-anchor="end" font-family="monospace" font-size="8" fill="#5eead4" opacity="0.6">2. réteg</text>
+                                        <text x="100" y="180" text-anchor="end" font-family="monospace" font-size="8" fill="#5eead4" opacity="0.6">1. réteg</text>
+                                        <text x="240" y="276" text-anchor="middle" font-family="monospace" font-size="10" fill="rgba(94,234,212,0.45)" font-weight="700" letter-spacing="0.1em">3D MODELL — STL / OBJ</text>
+                                    </svg>
+                                    <span class="img-placeholder-label">📷 Cseréld le: slicer-screenshot.jpg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ══ TECHNOLÓGIÁK ══════════════════════════════════════════ -->
+                <section class="tech-section" id="technologies">
+                    <div class="container">
+                        <p class="section-kicker">Technológiák</p>
+                        <div class="section-heading">
+                            <h2>Melyik nyomtatási eljárás a neked való?</h2>
+                        </div>
+                        <p style="color:var(--text-soft);font-size:1.02rem;max-width:580px;margin-bottom:0">Három fő technológia uralja a piacot. Mindegyiknek megvan a maga erőssége, anyagköre és felhasználási területe.</p>
+
+                        <div class="tech-grid">
+
+                            <!-- FDM -->
+                            <div class="tech-card">
+                                <div class="tech-img-box">
+                                    <!-- Cseréld le: fdm-printer.jpg — FDM nyomtató fotó -->
+                                    <img src="fdm-printer.jpg" alt="FDM nyomtató" onerror="this.style.display='none'">
+                                    <div class="img-placeholder">
+                                        <svg width="100%" height="100%" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                                            <defs>
+                                                <radialGradient id="fdmg" cx="50%" cy="55%" r="60%">
+                                                    <stop offset="0%" stop-color="#1a2e50" stop-opacity="1"/>
+                                                    <stop offset="100%" stop-color="#0c1a2b" stop-opacity="1"/>
+                                                </radialGradient>
+                                            </defs>
+                                            <rect width="300" height="160" fill="url(#fdmg)"/>
+                                            <rect x="60" y="20" width="180" height="110" rx="5" fill="none" stroke="#3d6aaa" stroke-width="1" opacity="0.6"/>
+                                            <rect x="70" y="65" width="160" height="3" rx="1" fill="#2a4a80" opacity="0.9"/>
+                                            <rect x="115" y="59" width="50" height="20" rx="4" fill="#1a2e50" stroke="#5eead4" stroke-width="0.8" opacity="0.9"/>
+                                            <polygon points="127,79 153,79 140,93" fill="#5eead4" opacity="0.85"/>
+                                            <circle cx="140" cy="96" r="12" fill="#5eead4" opacity="0.18"/>
+                                            <path d="M140 93 Q141 106 140 118" stroke="#5eead4" stroke-width="1.5" fill="none" opacity="0.7" stroke-dasharray="3,2"/>
+                                            <rect x="122" y="118" width="36" height="5" rx="1" fill="#60a5fa" opacity="0.7"/>
+                                            <rect x="125" y="113" width="30" height="5" rx="1" fill="#4a90e0" opacity="0.75"/>
+                                            <rect x="128" y="108" width="24" height="5" rx="1" fill="#3a7acc" opacity="0.8"/>
+                                            <rect x="70" y="130" width="160" height="5" rx="2" fill="#1e3a6a" opacity="0.7"/>
+                                            <circle cx="235" cy="70" r="24" fill="none" stroke="#2a4a80" stroke-width="6" opacity="0.6"/>
+                                            <circle cx="235" cy="70" r="8" fill="#1a2e50" opacity="0.8"/>
+                                        </svg>
+                                        <span class="img-placeholder-label">📷 fdm-printer.jpg</span>
+                                    </div>
+                                </div>
+                                <span class="tech-badge">FDM</span>
+                                <h3>FDM nyomtatás</h3>
+                                <p>Megolvasztott műanyag szálat (filament) rakosgat rétegről rétegre. A legelterjedtebb, legolcsóbb és legkönnyebben kezelhető megoldás otthoni és profi felhasználásra egyaránt.</p>
+                                <div class="tech-specs">
+                                    <div class="tech-spec"><span class="tech-spec-label">Ár (belépő)</span><span class="tech-spec-val">$200 – 800</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Pontosság</span><span class="tech-spec-val">0,1 – 0,3 mm</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Anyagok</span><span class="tech-spec-val">PLA, PETG, ABS, TPU</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Nehézség</span><span class="tech-spec-val">⭐ Könnyű</span></div>
+                                </div>
+                            </div>
+
+                            <!-- SLA -->
+                            <div class="tech-card">
+                                <div class="tech-img-box">
+                                    <!-- Cseréld le: sla-printer.jpg — SLA/gyanta nyomtató fotó -->
+                                    <img src="sla-printer.jpg" alt="SLA gyanta nyomtató" onerror="this.style.display='none'">
+                                    <div class="img-placeholder">
+                                        <svg width="100%" height="100%" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                                            <defs>
+                                                <radialGradient id="slag" cx="50%" cy="70%" r="60%">
+                                                    <stop offset="0%" stop-color="#004060" stop-opacity="1"/>
+                                                    <stop offset="100%" stop-color="#0a1520" stop-opacity="1"/>
+                                                </radialGradient>
+                                            </defs>
+                                            <rect width="300" height="160" fill="url(#slag)"/>
+                                            <rect x="80" y="100" width="140" height="40" rx="4" fill="#0a3050" stroke="#006080" stroke-width="0.8" opacity="0.9"/>
+                                            <rect x="82" y="102" width="136" height="24" rx="2" fill="#003850" opacity="0.9"/>
+                                            <rect x="90" y="138" width="120" height="6" rx="3" fill="#00c0e0" opacity="0.8"/>
+                                            <line x1="110" y1="138" x2="128" y2="80" stroke="#00d0f0" stroke-width="0.8" opacity="0.35"/>
+                                            <line x1="130" y1="138" x2="142" y2="68" stroke="#00d0f0" stroke-width="1" opacity="0.55"/>
+                                            <line x1="150" y1="138" x2="150" y2="65" stroke="#00d0f0" stroke-width="1.5" opacity="0.75"/>
+                                            <line x1="170" y1="138" x2="158" y2="68" stroke="#00d0f0" stroke-width="1" opacity="0.55"/>
+                                            <line x1="190" y1="138" x2="172" y2="80" stroke="#00d0f0" stroke-width="0.8" opacity="0.35"/>
+                                            <rect x="124" y="28" width="52" height="75" rx="3" fill="#006890" opacity="0.55"/>
+                                            <rect x="124" y="96" width="52" height="7" rx="1" fill="#00a0d0" opacity="0.9"/>
+                                            <rect x="116" y="18" width="68" height="14" rx="2" fill="#1a3050" stroke="#2a5080" stroke-width="0.8" opacity="0.9"/>
+                                        </svg>
+                                        <span class="img-placeholder-label">📷 sla-printer.jpg</span>
+                                    </div>
+                                </div>
+                                <span class="tech-badge">SLA / MSLA</span>
+                                <h3>SLA / MSLA nyomtatás</h3>
+                                <p>UV fénnyel keményíti a folyékony gyantát. Rendkívül finom részletek, sima felületek – fogászati, ékszerészeti és szobrászati célokra ideális. Érzékenyebb kezelést igényel.</p>
+                                <div class="tech-specs">
+                                    <div class="tech-spec"><span class="tech-spec-label">Ár (belépő)</span><span class="tech-spec-val">$150 – 600</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Pontosság</span><span class="tech-spec-val">0,01 – 0,05 mm</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Anyagok</span><span class="tech-spec-val">Gyanta (resin)</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Nehézség</span><span class="tech-spec-val">⭐⭐ Közepes</span></div>
+                                </div>
+                            </div>
+
+                            <!-- SLS -->
+                            <div class="tech-card">
+                                <div class="tech-img-box">
+                                    <!-- Cseréld le: sls-printer.jpg — SLS nyomtató vagy nylon por fotó -->
+                                    <img src="sls-printer.jpg" alt="SLS ipari nyomtató" onerror="this.style.display='none'">
+                                    <div class="img-placeholder">
+                                        <svg width="100%" height="100%" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                                            <defs>
+                                                <radialGradient id="slsg" cx="50%" cy="40%" r="55%">
+                                                    <stop offset="0%" stop-color="#3a2a10" stop-opacity="1"/>
+                                                    <stop offset="100%" stop-color="#1a1208" stop-opacity="1"/>
+                                                </radialGradient>
+                                            </defs>
+                                            <rect width="300" height="160" fill="url(#slsg)"/>
+                                            <rect x="70" y="95" width="160" height="40" rx="4" fill="#2a1a08" opacity="0.9"/>
+                                            <circle cx="82" cy="110" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="96" cy="113" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="110" cy="108" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="124" cy="112" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="138" cy="107" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="152" cy="111" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="166" cy="108" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="180" cy="113" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="200" cy="109" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <circle cx="215" cy="112" r="1.5" fill="#8a6030" opacity="0.5"/>
+                                            <rect x="80" y="32" width="140" height="4" rx="1" fill="#4a3010" stroke="#8a6030" stroke-width="0.5" opacity="0.7"/>
+                                            <circle cx="150" cy="34" r="6" fill="#8a6030" opacity="0.8"/>
+                                            <rect x="126" y="18" width="48" height="14" rx="3" fill="#3a2010" stroke="#e08000" stroke-width="0.8" opacity="0.9"/>
+                                            <text x="150" y="28" text-anchor="middle" font-family="monospace" font-size="8" fill="#f0a030" font-weight="700">LÉZER</text>
+                                            <line x1="150" y1="32" x2="150" y2="97" stroke="#f0c060" stroke-width="1.5" opacity="0.7"/>
+                                            <circle cx="150" cy="97" r="7" fill="#f0a030" opacity="0.6"/>
+                                            <circle cx="150" cy="97" r="3" fill="#fff8e0" opacity="0.8"/>
+                                            <rect x="126" y="83" width="48" height="14" rx="2" fill="#6a4820" opacity="0.7"/>
+                                        </svg>
+                                        <span class="img-placeholder-label">📷 sls-printer.jpg</span>
+                                    </div>
+                                </div>
+                                <span class="tech-badge">SLS</span>
+                                <h3>SLS nyomtatás</h3>
+                                <p>Lézerrel éget össze por alakú anyagot (nylon, fém). Ipari szintű megoldás: rendkívül erős alkatrészek, komplex geometriák tartószerkezetek nélkül. Elsősorban professzionális felhasználásra.</p>
+                                <div class="tech-specs">
+                                    <div class="tech-spec"><span class="tech-spec-label">Ár</span><span class="tech-spec-val">$5 000+</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Pontosság</span><span class="tech-spec-val">0,06 – 0,15 mm</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Anyagok</span><span class="tech-spec-val">Nylon, fém, kerámia</span></div>
+                                    <div class="tech-spec"><span class="tech-spec-label">Nehézség</span><span class="tech-spec-val">⭐⭐⭐ Profi</span></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══ FOLYAMAT / ELSŐ LÉPÉSEK ═══════════════════════════════ -->
+                <section class="process-section">
+                    <div class="container">
+                        <div class="process-grid">
+                            <div>
+                                <p class="section-kicker">Első lépések</p>
+                                <div class="section-heading">
+                                    <h2>Hogyan kezdj bele?</h2>
+                                </div>
+                                <p style="color:var(--text-soft);line-height:1.8;margin-bottom:1.5rem">Kövesd ezt a 4 lépéses utat, és az első nyomtatásod nagy valószínűséggel sikeres lesz. Az elején hibák biztosan lesznek – ez teljesen normális, és minden hiba tanulság.</p>
+                                <!-- Kép a folyamat mellé -->
+                                <div class="split-img-box" style="aspect-ratio:16/9;margin-top:2rem">
+                                    <!-- Cseréld le: first-print.jpg — első nyomtatás / asztal fotó -->
+                                    <img src="first-print.jpg" alt="Első nyomtatás előkészítése" onerror="this.style.display='none'">
+                                    <div class="img-placeholder">
+                                        <svg width="100%" height="100%" viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+                                            <defs>
+                                                <radialGradient id="wg1" cx="50%" cy="50%" r="55%">
+                                                    <stop offset="0%" stop-color="#1a2e50" stop-opacity="1"/>
+                                                    <stop offset="100%" stop-color="#0c1520" stop-opacity="1"/>
+                                                </radialGradient>
+                                            </defs>
+                                            <rect width="480" height="270" fill="url(#wg1)"/>
+                                            <!-- Desk surface -->
+                                            <rect x="0" y="185" width="480" height="85" fill="#0a1a2e" opacity="0.9"/>
+                                            <line x1="0" y1="185" x2="480" y2="185" stroke="#2a4a80" stroke-width="0.8" opacity="0.5"/>
+                                            <!-- Laptop -->
+                                            <rect x="60" y="110" width="180" height="80" rx="4" fill="#101e36" stroke="#2a4070" stroke-width="0.8" opacity="0.9"/>
+                                            <rect x="65" y="114" width="170" height="72" rx="2" fill="#0a1525" opacity="0.9"/>
+                                            <!-- Screen content: slicer UI -->
+                                            <rect x="70" y="119" width="80" height="60" rx="1" fill="#0e3a28" opacity="0.8"/>
+                                            <polygon points="90,135 130,115 155,145 110,165" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.5"/>
+                                            <rect x="158" y="119" width="72" height="8" rx="1" fill="#1a2e50" opacity="0.7"/>
+                                            <rect x="158" y="130" width="55" height="5" rx="1" fill="#1a2e50" opacity="0.5"/>
+                                            <rect x="158" y="138" width="65" height="5" rx="1" fill="#1a2e50" opacity="0.5"/>
+                                            <rect x="158" y="146" width="50" height="5" rx="1" fill="#1a2e50" opacity="0.5"/>
+                                            <rect x="158" y="154" width="60" height="5" rx="1" fill="#1a2e50" opacity="0.5"/>
+                                            <rect x="158" y="162" width="45" height="12" rx="2" fill="#1a4a8a" opacity="0.8"/>
+                                            <!-- Keyboard -->
+                                            <rect x="60" y="190" width="180" height="10" rx="2" fill="#0e1e32" stroke="#1a2e50" stroke-width="0.5" opacity="0.8"/>
+                                            <!-- Printer on desk -->
+                                            <rect x="280" y="110" width="150" height="80" rx="6" fill="none" stroke="#3d6aaa" stroke-width="1" opacity="0.6"/>
+                                            <rect x="290" y="155" width="130" height="5" rx="2" fill="#1e3a6a" opacity="0.7"/>
+                                            <rect x="310" y="140" width="60" height="22" rx="3" fill="#1a2e50" stroke="#5eead4" stroke-width="0.8" opacity="0.8"/>
+                                            <polygon points="325,162 355,162 340,174" fill="#5eead4" opacity="0.75"/>
+                                            <circle cx="340" cy="176" r="10" fill="#5eead4" opacity="0.15"/>
+                                            <!-- Filament spool on desk -->
+                                            <circle cx="430" cy="165" r="22" fill="none" stroke="#2a4a80" stroke-width="5" opacity="0.5"/>
+                                            <circle cx="430" cy="165" r="7" fill="#1a2e50" opacity="0.7"/>
+                                        </svg>
+                                        <span class="img-placeholder-label">📷 Cseréld le: first-print.jpg</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="process-steps">
+                                <div class="process-step">
+                                    <div class="step-num">1</div>
+                                    <div>
+                                        <h4 class="step-title">Válassz technológiát</h4>
+                                        <p class="step-desc">Kezdőknek az FDM nyomtatást ajánljuk – könnyű kezelni, olcsó anyagok, nagy közösség. SLA-t csak akkor válaszd, ha nagyon finom részletek kellenek.</p>
+                                        <p class="step-link">→ Ajánlott: Bambu Lab A1 Mini, Prusa MK4</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-num">2</div>
+                                    <div>
+                                        <h4 class="step-title">Szerezz be egy 3D modellt</h4>
+                                        <p class="step-desc">Töltsd le ingyen a Thingiverse, Printables, vagy MakerWorld oldalakról. Haladóknak: Fusion 360 vagy Blender a saját modellek tervezéséhez.</p>
+                                        <p class="step-link">→ Ingyenes: printables.com, thingiverse.com</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-num">3</div>
+                                    <div>
+                                        <h4 class="step-title">Szeletelj (slice-olj)</h4>
+                                        <p class="step-desc">A Bambu Studio vagy Cura szoftverben állítsd be a rétegmagasságot, kitöltést, sebességet. Kezdőknek ajánlott a gyártó preset beállításait használni.</p>
+                                        <p class="step-link">→ Ingyenes szoftver: Cura, PrusaSlicer, Bambu Studio</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-num">4</div>
+                                    <div>
+                                        <h4 class="step-title">Nyomtass és tanulj!</h4>
+                                        <p class="step-desc">Az első nyomtatás ritkán tökéletes – ez teljesen normális. Minden hiba tanulság. A közösség (Reddit, Facebook csoportok) mindig segít.</p>
+                                        <p class="step-link">→ Közösség: r/3Dprinting, r/prusa3d</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══ GY.I.K. ════════════════════════════════════════════════ -->
+                <section class="faq-section" id="faq">
+                    <div class="container">
+                        <p class="section-kicker">GY.I.K.</p>
+                        <div class="section-heading">
+                            <h2>Gyakran ismételt kérdések</h2>
+                        </div>
+                        <p style="color:var(--text-soft);font-size:1rem;max-width:560px;margin-bottom:0">Összegyűjtöttük a leggyakrabban felmerülő kérdéseket a 3D nyomtatással kapcsolatban.</p>
+
+                        <div class="faq-grid">
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Mennyi ideig tart egy nyomtatás?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        Ez nagyban függ a tárgy méretétől és az összetettségétől. Egy kisebb tárgy (pl. kulcstartó, kis figura) 30 perctől 2-3 óráig tarthat. Nagyobb, részletes modellek akár 20-40 órát is igényelhetnek. A nyomtatási sebesség és a rétegmagasság beállításával befolyásolhatod az időt – de általában a sebesség és minőség fordítottan arányos egymással.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Veszélyes-e a 3D nyomtatás otthon?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        FDM nyomtatásnál (PLA filamenttel) a kockázat minimális, ha szellőztetett helyen üzemelteted a gépet. Egyes anyagok (ABS, ASA) kellemetlen szagot és mikroreszecsekét bocsáthatnak ki, ezeknél zárt kamarás nyomtató és szellőztetés ajánlott. SLA gyantánál UV-álló kesztyű és maszk viselése erősen ajánlott, mivel a kezeletlen gyanta irritáló hatású. A nyomtató tűzveszélye elhanyagolható, ha minőségi gépet választasz, de felügyelet nélkül sosem érdemes hosszú ideig futtatni.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Nyomtathat-e vízálló tárgyakat?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        Igen, bizonyos feltételekkel. PETG és ASA filamenttel nyomtatott tárgyak jól bírják az időjárást és a vizet. A 100%-os vízállósághoz magas töltési arány (infill) és gondos utókezelés (epoxigyanta bevonat) szükséges. FDM nyomtatásnál a rétegek közötti varratok apró réseket képezhetnek, ezért folyadéktartálynak nem alkalmas extra kezelés nélkül. SLA gyantával sima felületek készíthetők, amelyek természetükből adódóan vízállóbbak.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Milyen erős egy 3D nyomtatott tárgy?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        Az FDM tárgyak szilárdsága a kitöltési aránytól (infill), a falvastagságtól és az anyagtól függ. PETG-vel nyomtatott, 40%+ infill-es alkatrészek meglepően erősek és tartósak – akár funkcionális alkatrészként is használhatók. A leggyengébb pont a rétegek közötti kötés (Z-irány), ezért a tárgy tervezésénél érdemes figyelni, hogy a fő terhelés a rétegekkel párhuzamosan hasson. Nylon, PC vagy szénszálas kompozitokkal ipari erősségű alkatrészek is készíthetők.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Mekkora dolgokat lehet nyomtatni?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        A nyomtatható méret a nyomtató ágymértékétől függ. Belépő szintű gépek általában 220×220×250 mm-es ágyméretet kínálnak, ami a legtöbb hétköznapi tárgyhoz elegendő. Nagy formátumú nyomtatóknál (pl. Bambu X1E, Creality K2) az ágy akár 350×350 mm+ is lehet. Ha valamit nem lehet egyben nyomtatni, több részben is elkészítheted és összeragaszthatod – ez az úgynevezett print-in-parts technika.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Milyen szoftverrel kell 3D modellt tervezni?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        Nem feltétlenül kell saját modellt tervezned – rengeteg ingyenes STL fájlt tölthetsz le a <a href="https://www.printables.com" target="_blank">Printables.com</a> vagy <a href="https://www.thingiverse.com" target="_blank">Thingiverse</a> oldalakról. Ha mégis tervezni szeretnél: kezdőknek a <strong>Tinkercad</strong> (böngészőben fut, ingyenes) remek választás. Haladóknak a <strong>Fusion 360</strong> (ingyenes hobbistáknak) vagy a <strong>Blender</strong> (szabad, nyílt forráskódú) a legnépszerűbb eszközök.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Mi a különbség a PLA és a PETG között?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        <strong>PLA</strong>: a legkönnyebben nyomtatható filament, szobahőmérsékleten stabil, kissé törékeny. Beltéri tárgyakhoz, prototípusokhoz, dekorációhoz ideális. Lebomlóképes (növényi alapú). <strong>PETG</strong>: rugalmasabb, ütésállóbb, hőállóbb és kémiai anyagoknak jobban ellenáll. Külső tárgyakhoz, mechanikus alkatrészekhez, palackokhoz ajánlott. Kicsit nehezebb nyomtatni (ragad a fúvókára), de megéri a többlet odafigyelést. Ha nem tudod, mit válassz: kezdj PLA-val, aztán térhetsz át PETG-re.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false">
+                                    Mennyibe kerül havonta a 3D nyomtatás?
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-answer" role="region">
+                                    <div class="faq-answer-inner">
+                                        A rendszeres üzemeltetési költség meglepően alacsony. Egy kiló PLA filament ára 15–25 euró körül mozog, és rengeteg tárgyat ki lehet belőle nyomtatni. Az áramfogyasztás egy FDM nyomtatónál jellemzően 150–300 W, ami intenzív használat mellett sem jelent jelentős plusz számlát. Az igazi kiadás az esetleges meghibásodás (fúvóka, tépőszalag az ágyra, stb.), de ezek is olcsó fogyóeszközök – pár száz forinttól elérhetők.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══ CTA ═══════════════════════════════════════════════════ -->
+                <section class="cta-section">
+                    <div class="container">
+                        <p class="section-kicker" style="justify-content:center">Következő lépés</p>
+                        <h2>Készen állsz az első nyomtatásra?</h2>
+                        <p>Nézd meg a nyomtatóajánlásainkat, vagy kérj egyedi ajánlatot.</p>
+                        <div class="cta-btns">
+                            <a href="printers.html" class="btn">Nyomtatók megtekintése →</a>
+                            <a href="custom-order.html" class="btn-ghost">Egyedi rendelés</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visszalink -->
+                <section class="section-block" style="padding:2rem 0 3rem">
+                    <div class="container">
+                        <p class="custom-text">Ez az oldal arra készült, hogy gyorsan megtaláld azokat a kulcsfogalmakat, amelyekre szükséged van az induláshoz. Ha szeretnéd, visszatérhetsz a <a href="index.html" style="color:var(--accent)">főoldalra</a>, vagy böngészd a többi témát a menüből.</p>
+                    </div>
+                </section>
+
+        </main>
+
+        <footer id="footer" class="site-footer">
+            <div class="container footer-grid">
+                <div>
+                    <h3>LayerForge</h3>
+                    <p>3D nyomtatás alapok, útmutatók, webshop és egyedi gyártás modern technológiai stílusban.</p>
+                </div>
+                <div>
+                    <h4>Gyorslinkek</h4>
+                    <ul>
+                        <li><a href="guides.html">Blog</a></li>
+                        <li><a href="gallery.html">Galéria</a></li>
+                        <li><a href="webshop.html">Webshop</a></li>
+                        <li><a href="custom-order.html">Ajánlatkérés</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Jövőbeli bővítések</h4>
+                    <ul>
+                        <li>STL fájl letöltések</li>
+                        <li>3D model marketplace</li>
+                        <li>Nyomtatási szolgáltatás</li>
+                        <li>Oktató videók</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <small>© 2026 LayerForge — 3D nyomtatás, edukáció és egyedi rendelések.</small>
+            </div>
+        </footer>
+
+        <script src="index.js"></script>
+    </body>
+</html>
